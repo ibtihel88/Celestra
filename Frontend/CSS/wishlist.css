@@ -1,0 +1,145 @@
+#Wishlist-Header {
+    position: relative;
+    width: 100%;
+    height: 340px;
+    background: url('../img/Interface/Header-img-2.jpg') no-repeat center/cover;
+    display: flex;
+    flex-direction: column;
+}
+
+#Wishlist-Header::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.6);
+    z-index: 1;
+}
+
+.wishlist-hero-text {
+    position: relative;
+    z-index: 2;
+    margin: auto;
+    text-align: center;
+}
+
+.wishlist-hero-text h1 {
+    font-family: 'Gayathri';
+    font-weight: 700;
+    font-size: 45px;
+    letter-spacing: 2px;
+    color: #FFFFFF;
+    text-transform: uppercase;
+    margin-top: 50px;
+}
+
+.wishlist-container {
+    max-width: 1260px;
+    margin: 40px auto;
+    overflow-x: auto;
+}
+
+.wishlist-table {
+    width: 100%;
+    border-collapse: collapse;
+    border: 1px solid #534C42;
+    background: #FFFFFF;
+}
+
+.wishlist-table th {
+    font-family: 'Gayathri';
+    font-weight: 400;
+    font-size: 20px;
+    padding: 20px;
+    border-bottom: 1px solid #000000;
+}
+
+.wishlist-table td {
+    padding: 25px;
+    text-align: center;
+    border-bottom: 1px solid #000000;
+    font-family: 'Gayathri';
+    color: #534C42;
+}
+
+.wishlist-product-img {
+    width: 120px;
+    height: 120px;
+    object-fit: cover;
+}
+
+.product-name {
+    font-size: 22px;
+    width: 205px;
+}
+
+.price, .subtotal {
+    font-weight: 700;
+    font-size: 25px;
+}
+
+.qty-box {
+    width: 70px;
+    height: 45px;
+    border: 1px solid #534C42;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+    font-size: 22px;
+    color: #000000;
+}
+
+.qty-box input {
+    width: 100%;
+    border: none;
+    text-align: center;
+    font-family: 'Gayathri';
+    font-size: 20px;
+    background: transparent;
+    outline: none;
+}
+
+.remove-btn {
+    background: transparent;
+    border: none;
+    padding: 0;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto; 
+}
+
+.remove-btn img {
+    width: 20px; 
+    height: 20px;
+    display: block;
+}
+
+.remove-btn:hover {
+    opacity: 0.7;
+}
+
+.stock-status {
+    font-family: 'Gayathri';
+    font-size: 18px;
+    font-weight: 700;
+}
+
+.in-stock { color: #2ecc71; }
+.out-of-stock { color: #e74c3c; }
+
+.add-to-cart-btn {
+    padding: 10px 20px;
+    background-color: #534C42;
+    color: white;
+    border: none;
+    cursor: pointer;
+    font-family: 'Gayathri';
+    font-weight: 700;
+    transition: background 0.3s;
+}
+
+.add-to-cart-btn:hover {
+    background-color: #3d3831;
+}

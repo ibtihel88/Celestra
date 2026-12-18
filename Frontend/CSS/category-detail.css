@@ -1,0 +1,33 @@
+#Category-Header {
+    position: relative;
+    width: 100%;
+    height: 340px;
+    background: url('../img/Interface/Header-img-2.jpg') no-repeat center/cover;
+    display: flex;
+    flex-direction: column;
+}
+
+#Category-Header::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.6);
+    z-index: 1;
+}
+
+.category-hero-text {
+    position: relative;
+    z-index: 2;
+    margin: auto;
+    text-align: center;
+}
+
+.category-hero-text h1 {
+    font-family: 'Gayathri';
+    font-weight: 700;
+    font-size: 45px;
+    letter-spacing: 2px;
+    color: #FFFFFF;
+    text-transform: uppercase;
+    margin-top: 50px;
+}

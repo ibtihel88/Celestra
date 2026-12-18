@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About Us - Celestra</title>
+    <link rel="stylesheet" href="CSS/style.css">
+    <link rel="stylesheet" href="CSS/about.css">
+    <link href="https://fonts.googleapis.com/css2?family=Gayathri:wght@400;700&family=Lavishly+Yours&display=swap"
+        rel="stylesheet">
+</head>
+
+<body>
+    <div id="About-Header">
+        <header>
+            <div id="nav-menu">
+                <nav>
+                    <ul>
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="catalog.html">Catalog</a></li>
+                        <li><a href="about.html">About</a></li>
+                        <li><a href="contact.html">Contact</a></li>
+                        <li><a href="collections.html">Collections</a></li>
+                    </ul>
+                </nav>
+            </div>
+
+            <div id="Logo">
+                <a href="index.html">
+                    <h1>Celestra</h1>
+                </a>
+            </div>
+
+            <div class="header-right">
+                <div class="search-container">
+                    <input type="text" class="search-input" placeholder="Search ...">
+                    <button type="button" class="search-icon">
+                        <img src="Icons/search.svg" alt="search">
+                    </button>
+                </div>
+                <div id="icons">
+                    <a href="wishlist.html"><img src="Icons/heart.svg" alt="Wishlist" class="icons"></a>
+                    <a href="cart.html" class="cart-icon-container">
+                        <img src="Icons/shopping-cart.svg" alt="Cart" class="icons">
+                        <span class="cart-badge">0</span>
+                    </a>
+                    <a href="profile.html"><img src="Icons/user.svg" alt="Account" class="icons"></a>
+                </div>
+            </div>
+        </header>
+
+        <div class="about-hero-text">
+            <h1>ABOUT US</h1>
+        </div>
+    </div>
+
+    <main class="about-container">
+        <div class="about-content">
+            <div class="about-image-wrapper">
+                <img src="img/Interface/Celestra1 store.png" alt="Interior Design" class="story-image">
+            </div>
+
+            <div class="story-text">
+                <div class="brand-logo-mid">Celestra</div>
+                <h2 class="story-tagline">EVERY CORNER TELLS YOUR HOME’S STORY</h2>
+
+                <div class="description">
+                    <h3>Our Story</h3>
+                    <p>At Home Heritage, we believe a home is more than just a place to live—it’s a living gallery of
+                        your life’s best moments. Founded on the principle that quality should last generations, we
+                        curate pieces that bridge the gap between timeless craftsmanship and modern living.</p>
+
+                    <h3>The Heritage Standard</h3>
+                    <p>We don't believe in "fast furniture." We believe in the creak of a solid wood table, the soft
+                        touch of hand-woven textiles, and the stories that gather around a well-loved hearth. Every item
+                        in our collection is selected for its ability to age gracefully alongside your family.</p>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <div class="footer-background"></div>
+        <div class="footer-shadow"></div>
+        <div class="footer-content">
+            <div class="footer-top">
+                <div class="footer-logo">Celestra</div>
+            </div>
+            <div class="footer-bottom">
+                <div class="footer-section contact-info">
+                    <h4 class="footer-title">Contact</h4>
+                    <p>Address: Université Constantine 2 - Nouvelle ville Ali Mendjeli</p>
+                    <p>Phone: 0557 12 05 06</p>
+                    <p>Hours: 8:00-20:00, Sat-Thu</p>
+                </div>
+                <div class="footer-section social-section">
+                    <h4>Follow us</h4>
+                    <div class="social-icons">
+                        <a href="#" class="social-icon"><img src="Icons/instagram.svg" alt="instagram"></a>
+                        <a href="#" class="social-icon"><img src="Icons/facebook.svg" alt="facebook"></a>
+                        <a href="#" class="social-icon"><img src="Icons/whatsapp.svg" alt="whatsapp"></a>
+                    </div>
+                </div>
+                <div class="footer-section about-links">
+                    <h4 class="footer-title">About</h4>
+                    <p><a href="about.html">About Us</a></p>
+                    <p><a href="#">Delivery Information</a></p>
+                    <p><a href="contact.html">Contact Us</a></p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <button id="floatingChatBtn" title="Chat with us">
+        <img src="Icons/chat-ai-line.svg" alt="chatbot" class="icons" id="toggle-icon">
+    </button>
+
+    <div id="chatbot-window" class="chat-hidden">
+        <div class="chat-header">
+            <div class="header-bot-icon">
+                <img src="Icons/chat-ai-line.svg" alt="bot">
+            </div>
+            <span class="header-title">Support Bot</span>
+        </div>
+
+        <div class="chat-messages" id="chat-messages">
+            <div class="msg-group bot">
+                <span class="msg-label">Support Bot</span>
+                <div class="msg-bubble bot-bubble">Hello! How can I help you today?</div>
+            </div>
+        </div>
+
+        <div class="chat-input-area">
+            <div class="input-wrapper">
+                <div class="plus-icon-circle">
+                    <img src="Icons/plus.svg" alt="add" class="small-icon">
+                </div>
+                <input type="text" id="chat-user-input" placeholder="Type a message...">
+            </div>
+        </div>
+    </div>
+
+    <script src="JS/api.js"></script>
+    <script src="JS/main.js"></script>
+    <script src="JS/chatbot.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Log In - Celestra</title>
+    <link rel="stylesheet" href="CSS/style.css">
+    <link rel="stylesheet" href="CSS/auth.css">
+    <link href="https://fonts.googleapis.com/css2?family=Gayathri:wght@400;700&family=Lavishly+Yours&display=swap"
+        rel="stylesheet">
+</head>
+
+<body>
+    <div id="Login-Header">
+        <header>
+            <div id="nav-menu">
+                <nav>
+                    <ul>
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="catalog.html">Catalog</a></li>
+                        <li><a href="about.html">About</a></li>
+                        <li><a href="contact.html">Contact</a></li>
+                        <li><a href="collections.html">Collections</a></li>
+                    </ul>
+                </nav>
+            </div>
+
+            <div id="Logo">
+                <a href="index.html">
+                    <h1>Celestra</h1>
+                </a>
+            </div>
+
+            <div class="header-right">
+                <div class="search-container">
+                    <input type="text" class="search-input" placeholder="Search ...">
+                    <button type="button" class="search-icon">
+                        <img src="Icons/search.svg" alt="search">
+                    </button>
+                </div>
+                <div id="icons">
+                    <a href="wishlist.html"><img src="Icons/heart.svg" alt="Wishlist" class="icons"></a>
+                    <a href="cart.html"><img src="Icons/shopping-cart.svg" alt="Cart" class="icons"><span
+                            class="cart-badge">0</span></a>
+                    <a href="profile.html"><img src="Icons/user.svg" alt="Account" class="icons"></a>
+                </div>
+            </div>
+        </header>
+
+        <div class="login-hero-text">
+            <h1>PROFILE</h1>
+        </div>
+    </div>
+
+    <main class="login-container">
+        <div class="login-content">
+            <div class="login-image-wrapper">
+                <img src="img\Products\p9.jpg" alt="Interior Design" class="login-main-image">
+            </div>
+
+            <div class="login-form-section">
+                <h2 class="login-form-title">Log in</h2>
+
+                <form action="#" class="login-form">
+                    <div class="input-group">
+                        <label for="email">Email</label>
+                        <input type="email" id="email" placeholder="Email" required>
+                    </div>
+
+                    <div class="input-group">
+                        <label for="password">Password</label>
+                        <input type="password" id="password" placeholder="Password" required>
+                        <div class="forgot-link">
+                            <a href="#">Forgot your password?</a>
+                        </div>
+                    </div>
+
+                    <button type="submit" class="login-submit-btn">Log in</button>
+
+                    <div style="text-align:center;margin:16px 0;color:#aaa;font-size:13px;">— or continue with —</div>
+                    <div id="google-signin-btn" style="display:flex;justify-content:center;margin-bottom:16px;"></div>
+
+                    <div class="create-account-link">
+                        <a href="signup.html">Don't have an account? Sign Up</a>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <div class="footer-background"></div>
+        <div class="footer-shadow"></div>
+        <div class="footer-content">
+            <div class="footer-top">
+                <div class="footer-logo">Celestra</div>
+            </div>
+            <div class="footer-bottom">
+                <div class="footer-section contact-info">
+                    <h4 class="footer-title">Contact</h4>
+                    <p>Address: Université Constantine 2 - Nouvelle ville Ali Mendjeli</p>
+                    <p>Phone: 0557 12 05 06</p>
+                    <p>Hours: 8:00-20:00, Sat-Thu</p>
+                </div>
+                <div class="footer-section social-section">
+                    <h4>Follow us</h4>
+                    <div class="social-icons">
+                        <a href="#" class="social-icon"><img src="Icons/instagram.svg" alt="instagram"></a>
+                        <a href="#" class="social-icon"><img src="Icons/facebook.svg" alt="facebook"></a>
+                        <a href="#" class="social-icon"><img src="Icons/whatsapp.svg" alt="whatsapp"></a>
+                    </div>
+                </div>
+                <div class="footer-section about-links">
+                    <h4 class="footer-title">About</h4>
+                    <p><a href="about.html">About Us</a></p>
+                    <p><a href="#">Delivery Information</a></p>
+                    <p><a href="contact.html">Contact Us</a></p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <button id="floatingChatBtn" title="Chat with us">
+        <img src="Icons/chat-ai-line.svg" alt="chatbot" class="icons" id="toggle-icon">
+    </button>
+
+    <div id="chatbot-window" class="chat-hidden">
+        <div class="chat-header">
+            <div class="header-bot-icon">
+                <img src="Icons/chat-ai-line.svg" alt="bot">
+            </div>
+            <span class="header-title">Support Bot</span>
+        </div>
+
+        <div class="chat-messages" id="chat-messages">
+            <div class="msg-group bot">
+                <span class="msg-label">Support Bot</span>
+                <div class="msg-bubble bot-bubble">Hello! How can I help you today?</div>
+            </div>
+        </div>
+
+        <div class="chat-input-area">
+            <div class="input-wrapper">
+                <div class="plus-icon-circle">
+                    <img src="Icons/plus.svg" alt="add" class="small-icon">
+                </div>
+                <input type="text" id="chat-user-input" placeholder="Type a message...">
+            </div>
+        </div>
+    </div>
+
+    <script src="JS/api.js"></script>
+    <script src="JS/auth.js"></script>
+</body>
+
+</html>

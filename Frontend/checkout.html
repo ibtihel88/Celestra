@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Checkout - Celestra</title>
+    <link rel="stylesheet" href="CSS/style.css">
+    <link rel="stylesheet" href="CSS/checkout.css">
+    <link href="https://fonts.googleapis.com/css2?family=Gayathri:wght@400;700&family=Lavishly+Yours&display=swap"
+        rel="stylesheet">
+</head>
+
+<body>
+    <div id="Checkout-Header">
+        <header>
+            <div id="nav-menu">
+                <nav>
+                    <ul>
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="catalog.html">Catalog</a></li>
+                        <li><a href="about.html">About</a></li>
+                        <li><a href="contact.html">Contact</a></li>
+                        <li><a href="collections.html">Collections</a></li>
+                    </ul>
+                </nav>
+            </div>
+
+            <div id="Logo">
+                <a href="index.html">
+                    <h1>Celestra</h1>
+                </a>
+            </div>
+
+            <div class="header-right">
+                <div class="search-container">
+                    <input type="text" class="search-input" placeholder="Search ...">
+                    <button type="button" class="search-icon">
+                        <img src="Icons/search.svg" alt="search">
+                    </button>
+                </div>
+                <div id="icons">
+                    <a href="wishlist.html"><img src="Icons/heart.svg" alt="Wishlist" class="icons"></a>
+                    <a href="cart.html" class="cart-icon-container">
+                        <img src="Icons/shopping-cart.svg" alt="Cart" class="icons">
+                        <span class="cart-badge">0</span>
+                    </a>
+                    <a href="profile.html"><img src="Icons/user.svg" alt="Account" class="icons"></a>
+                </div>
+            </div>
+        </header>
+    </div>
+
+    <main class="checkout-container">
+        <h1 class="page-title">Checkout</h1>
+
+        <div class="checkout-flex">
+            <section class="billing-info">
+                <h2>Billing Information</h2>
+                <form>
+                    <div class="input-group">
+                        <label><img src="user-icon-dark.png" alt=""> Full Name</label>
+                        <input type="text" placeholder="Celestra1">
+                    </div>
+                    <div class="input-group">
+                        <label><img src="email-icon.png" alt=""> Email</label>
+                        <input type="email" placeholder="Celestra1@gmail.com">
+                    </div>
+                    <div class="input-group">
+                        <label style="font-weight: 700; margin-bottom: 5px; display: block; color: #534C42;">Mobile
+                            Number</label>
+                        <input type="tel" id="checkout-phone" required>
+                    </div>
+                    <div class="input-group">
+                        <label><img src="address-icon.png" alt=""> Saved Addresses</label>
+                        <select id="address-selector" class="checkout-select"
+                            style="width: 100%; padding: 12px; border: 1px solid #ddd; border-radius: 8px; font-family: 'Gayathri', sans-serif; font-size: 1rem; background-color: #f9f9f9;">
+                            <option value="">Loading addresses...</option>
+                        </select>
+                    </div>
+                    <div class="input-group">
+                        <label><img src="wilaya-icon.png" alt=""> Wilaya</label>
+                        <input type="text" id="checkout-wilaya" placeholder="Constantine">
+                    </div>
+                    <div class="input-group">
+                        <label><img src="address-icon.png" alt=""> Address</label>
+                        <input type="text" id="checkout-street" placeholder="Université Constantine 2">
+                    </div>
+
+                    <div class="delivery-section">
+                        <h3>Delivery to:</h3>
+                        <label class="radio-container">
+                            <input type="radio" name="delivery" checked> Stop Desk
+                        </label>
+                        <label class="radio-container">
+                            <input type="radio" name="delivery"> Home
+                        </label>
+                    </div>
+
+                    <div class="payment-section">
+                        <h3>Payment Method</h3>
+                        <label class="radio-container">
+                            <input type="radio" name="payment-method" value="cash" checked> Cash on Delivery
+                        </label>
+                        <label class="radio-container">
+                            <input type="radio" name="payment-method" value="baridimob"> BaridiMob
+                        </label>
+                        <div id="baridimob-hint" class="payment-hint" style="display:none;">
+                            Click "Complete Order" to enter your BaridiMob card details.
+                        </div>
+                    </div>
+
+                    <div class="notes-section">
+                        <h3>Notes</h3>
+                        <textarea placeholder="Write your notes here..."></textarea>
+                    </div>
+
+                    <button type="submit" class="complete-order-btn">Complete Order</button>
+                </form>
+            </section>
+
+            <section class="order-summary">
+                <h2>Your Order</h2>
+                <div class="order-table">
+                    <div class="table-header">
+                        <span>Product</span>
+                        <span>Quantity</span>
+                        <span>Subtotal</span>
+                    </div>
+                    <div id="checkout-items-container"></div>
+
+                    <div class="order-total">
+                        <span>Total</span>
+                        <span id="checkout-total-amount">0 DA</span>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <button id="floatingChatBtn" title="Chat with us">
+        <img src="Icons/chat-ai-line.svg" alt="chatbot" class="icons" id="toggle-icon">
+    </button>
+
+    <div id="chatbot-window" class="chat-hidden">
+        <div class="chat-header">
+            <div class="header-bot-icon">
+                <img src="Icons/chat-ai-line.svg" alt="bot">
+            </div>
+            <span class="header-title">Support Bot</span>
+        </div>
+
+        <div class="chat-messages" id="chat-messages">
+            <div class="msg-group bot">
+                <span class="msg-label">Support Bot</span>
+                <div class="msg-bubble bot-bubble">Hello! How can I help you today?</div>
+            </div>
+        </div>
+
+        <div class="chat-input-area">
+            <div class="input-wrapper">
+                <div class="plus-icon-circle">
+                    <img src="Icons/plus.svg" alt="add" class="small-icon">
+                </div>
+                <input type="text" id="chat-user-input" placeholder="Type a message...">
+            </div>
+        </div>
+    </div>
+
+    <div id="baridimob-modal" class="payment-modal" style="display:none;">
+        <div class="payment-modal-content">
+            <h3>BaridiMob Card Information</h3>
+            <form id="baridimob-form">
+                <div class="input-group">
+                    <label for="bm-card-number">Card Number</label>
+                    <input id="bm-card-number" type="text" maxlength="19" placeholder="XXXX XXXX XXXX XXXX" required>
+                </div>
+                <div class="input-group">
+                    <label for="bm-card-name">Card Holder</label>
+                    <input id="bm-card-name" type="text" placeholder="Full Name" required>
+                </div>
+                <div class="bm-row">
+                    <div class="input-group">
+                        <label for="bm-expiry">Expiry</label>
+                        <input id="bm-expiry" type="text" maxlength="5" placeholder="MM/YY" required>
+                    </div>
+                    <div class="input-group">
+                        <label for="bm-cvv">CVV</label>
+                        <input id="bm-cvv" type="password" maxlength="3" placeholder="***" required>
+                    </div>
+                </div>
+                <div class="payment-modal-actions">
+                    <button type="button" id="bm-cancel" class="btn-payment-cancel">Cancel</button>
+                    <button type="submit" class="btn-payment-confirm">Confirm Payment</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script src="JS/api.js"></script>
+    <script src="JS/checkout.js"></script>
+</body>
+
+</html>

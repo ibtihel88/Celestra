@@ -1,0 +1,235 @@
+#Cart-Header {
+    position: relative;
+    width: 100%;
+    height: 340px;
+    background: url('../img/Interface/Header-img-2.jpg') no-repeat center/cover;
+    display: flex;
+    flex-direction: column;
+}
+
+#Cart-Header::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.6);
+    z-index: 1;
+}
+
+.cart-hero-text {
+    position: relative;
+    z-index: 2;
+    margin: auto;
+    text-align: center;
+}
+
+.cart-hero-text h1 {
+    font-family: 'Gayathri';
+    font-weight: 700;
+    font-size: 45px;
+    letter-spacing: 2px;
+    color: #FFFFFF;
+    text-transform: uppercase;
+    margin-top: 50px;
+}
+
+.cart-container {
+    max-width: 1260px;
+    margin: 40px auto;
+    overflow-x: auto;
+}
+
+.cart-table {
+    width: 100%;
+    border-collapse: collapse;
+    border: 1px solid #534C42;
+    background: #FFFFFF;
+}
+
+.cart-table th {
+    font-family: 'Gayathri';
+    font-weight: 400;
+    font-size: 20px;
+    padding: 20px;
+    border-bottom: 1px solid #000000;
+}
+
+.cart-table td {
+    padding: 25px;
+    text-align: center;
+    border-bottom: 1px solid #000000;
+    font-family: 'Gayathri';
+    color: #534C42;
+}
+
+.cart-product-img {
+    width: 120px;
+    height: 120px;
+    object-fit: cover;
+}
+
+.product-name {
+    font-size: 22px;
+    width: 205px;
+}
+
+.price, .subtotal {
+    font-weight: 700;
+    font-size: 25px;
+}
+
+.qty-box {
+    width: 70px;
+    height: 45px;
+    border: 1px solid #534C42;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+    font-size: 22px;
+    color: #000000;
+}
+
+.qty-box input {
+    width: 100%;
+    border: none;
+    text-align: center;
+    font-family: 'Gayathri';
+    font-size: 20px;
+    background: transparent;
+    outline: none;
+}
+
+.remove-btn {
+    background: transparent;
+    border: none;
+    padding: 0;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto; 
+}
+
+.remove-btn img {
+    width: 20px; 
+    height: 20px;
+    display: block;
+}
+
+.remove-btn:hover {
+    opacity: 0.7;
+}
+
+.cart-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    max-width: 1260px;
+    margin: 50px auto;
+    gap: 40px;
+}
+
+.coupon-container {
+    flex: 1;
+}
+
+.section-title {
+    font-family: 'Gayathri';
+    font-weight: 700;
+    font-size: 28px;
+    color: #534C42;
+    margin-bottom: 20px;
+}
+
+.coupon-row {
+    display: flex;
+    gap: 15px;
+}
+
+.coupon-input {
+    width: 250px;
+    height: 50px;
+    border: 1px solid #534C42;
+    padding: 0 15px;
+    font-family: 'Gayathri';
+    font-size: 18px;
+    outline: none;
+}
+
+.apply-coupon-btn {
+    height: 50px;
+    padding: 0 30px;
+    background-color: transparent;
+    border: 1px solid #534C42;
+    color: #534C42;
+    font-family: 'Gayathri';
+    font-weight: 700;
+    font-size: 18px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.apply-coupon-btn:hover {
+    background-color: #534C42;
+    color: #FFFFFF;
+}
+
+.cart-totals {
+    width: 616px;
+    margin: 0; 
+    padding: 30px;
+    border: 1px solid #534C42;
+    background: #FFFFFF;
+}
+
+.cart-footer-flex::after {
+    content: "";
+    display: table;
+    clear: both;
+}
+
+
+.cart-totals h3 {
+    font-family: 'Gayathri';
+    font-weight: 700;
+    font-size: 28px;
+    color: #534C42;
+    margin-bottom: 20px;
+}
+
+.total-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    height: 61px;
+    border: 1px solid #534C42;
+    padding: 0 20px;
+    font-family: 'Gayathri';
+    font-weight: 700;
+    font-size: 22px;
+    color: #534C42;
+}
+
+.total-amount {
+    font-size: 26px;
+    padding-left: 20px;
+    border-left: 1px solid #534C42;
+    height: 100%;
+    display: flex;
+    align-items: center;
+}
+
+.checkout-btn {
+    width: 278px;
+    height: 51px;
+    background: rgba(157, 141, 127, 0.73);
+    border-radius: 11px;
+    border: none;
+    color: #FFFFFF;
+    font-family: 'Gayathri';
+    font-weight: 600;
+    font-size: 24px;
+    margin-top: 20px;
+    cursor: pointer;
+    padding-top: 10px;
+}

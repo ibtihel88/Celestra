@@ -1,0 +1,763 @@
+<!doctype html>
+<html>
+
+<head>
+  <meta charset="UTF-8" />
+  <title>Celestra Dashboard</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Gayathri:wght@400;700&family=Lavishly+Yours&display=swap"
+    rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/remixicon@3.5.0/fonts/remixicon.css" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+  <style>
+    .tab-group {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 14px;
+    }
+
+    .tab-btn {
+      padding: 7px 16px;
+      border: 2px solid #9D8D7F;
+      background: #fff;
+      border-radius: 6px;
+      cursor: pointer;
+      font-weight: 600;
+      color: #534C42;
+    }
+
+    .tab-btn.active {
+      background: #9D8D7F;
+      color: #fff;
+    }
+
+    .section-panel {
+      display: none;
+    }
+
+    .section-panel.visible {
+      display: block;
+    }
+
+    .file-row {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .file-row input[type=file] {
+      flex: 1;
+    }
+
+    .preview-img {
+      max-width: 80px;
+      max-height: 80px;
+      border-radius: 6px;
+      object-fit: cover;
+      display: none;
+    }
+
+    .upload-status {
+      font-size: 12px;
+      color: #888;
+    }
+
+    .image-slot {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 8px;
+      padding: 8px;
+      background: #f9f5ee;
+      border-radius: 8px;
+      border: 1px solid #e8d9b0;
+    }
+
+    .image-slot .slot-url {
+      flex: 1;
+      font-size: 12px;
+      color: #555;
+      word-break: break-all;
+    }
+
+    .remove-img-btn {
+      background: #e74c3c;
+      color: #fff;
+      border: none;
+      border-radius: 4px;
+      padding: 3px 9px;
+      cursor: pointer;
+      font-size: 12px;
+    }
+
+    #imageSlotList {
+      margin-top: 10px;
+    }
+  </style>
+</head>
+
+<body>
+  <!-- Login Overlay -->
+  <div id="loginOverlay" class="login-overlay">
+    <div class="login-card">
+      <h1 class="logo" style="color:#534C42; font-size: 48px; margin-bottom: 30px;">Celestra</h1>
+      <h2 class="login-title">Admin Login</h2>
+      <div class="form-card">
+        <input type="email" id="loginEmail" placeholder="Email" required>
+
+        <div class="password-wrapper">
+          <input type="password" id="loginPassword" placeholder="Password" required>
+          <i class="ri-eye-off-line" id="togglePassword"></i>
+        </div>
+
+        <button class="login-btn" onclick="login()">Login</button>
+
+        <div id="loginStatus" style="margin-top: 15px; text-align: center;"></div>
+      </div>
+    </div>
+  </div>
+
+  <div id="authGuardedContent" class="hidden">
+    <aside class="sidebar">
+      <h1 class="logo">Celestra</h1>
+
+      <div class="sidebar-group" id="groupAdmin">
+        <div class="sidebar-header"><i class="ri-user-settings-line"></i> Admin Dashboard</div>
+        <div class="sidebar-items">
+          <button onclick="showSection('overview')">Admin Dashboard</button>
+          <button onclick="showSection('categories')">Manage Categories</button>
+          <button onclick="showSection('collections')">Manage Collections</button>
+          <button onclick="showSection('users')">Manage Users and Roles</button>
+        </div>
+      </div>
+
+      <div class="sidebar-group" id="groupStock">
+        <div class="sidebar-header"><i class="ri-shopping-cart-2-line"></i> Stock Dashboard</div>
+        <div class="sidebar-items">
+          <button onclick="showSection('products')">Manage Products</button>
+          <button onclick="showSection('inventory')">Manage Inventory</button>
+        </div>
+      </div>
+
+      <div class="sidebar-group" id="groupMarketing">
+        <div class="sidebar-header"><i class="ri-megaphone-line"></i> Marketing Dashboard</div>
+        <div class="sidebar-items">
+          <button onclick="showSection('create_coupon')">Create coupon code</button>
+          <button onclick="showSection('create_promotion')">Create promotions</button>
+          <button onclick="showSection('campaign_analytics')">View campaign analytics</button>
+        </div>
+      </div>
+
+      <div class="sidebar-group" id="groupDelivery">
+        <div class="sidebar-header"><i class="ri-truck-line"></i> Delivery Dashboard</div>
+        <div class="sidebar-items">
+          <button onclick="showSection('delivery_orders')">Orders</button>
+        </div>
+      </div>
+
+      <div class="sidebar-footer" style="margin-top: auto; padding: 20px;">
+        <button onclick="logout()" class="refresh-btn"
+          style="width:100%; background:#e74c3c; border:none; color:#fff">Logout</button>
+      </div>
+    </aside>
+
+    <main class="main">
+
+      <hr class="dashboard-divider" />
+
+      <!-- OVERVIEW / STATS -->
+      <section id="overviewSection" class="dashboard-section active">
+        <h1>Global System Statistics</h1>
+        <div class="grid">
+          <div class="stat"><span>Total Users</span><strong id="adminUsers">-</strong></div>
+          <div class="stat"><span>Total Products</span><strong id="adminProducts">-</strong></div>
+          <div class="stat"><span>Total Orders</span><strong id="adminOrders">-</strong></div>
+          <div class="stat"><span>Total Revenue (DZD)</span><strong id="adminRevenue">-</strong></div>
+        </div>
+      </section>
+
+      <!-- CATEGORIES -->
+      <section id="categoriesSection" class="dashboard-section">
+        <h1>Manage Categories</h1>
+        <div class="category-actions">
+          <button onclick="openCategoryModal('add')">Add New Category</button>
+          <button class="refresh-btn" style="margin:0" onclick="loadCategories()">Refresh List</button>
+        </div>
+
+        <div class="data-table-container">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Name</th>
+                <th>Description</th>
+                <th>Image</th>
+                <th style="text-align: right;">Actions</th>
+              </tr>
+            </thead>
+            <tbody id="categoryTableBody">
+              <!-- Categories will be loaded here -->
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- COLLECTIONS -->
+      <section id="collectionsSection" class="dashboard-section">
+        <h1>Manage Collections</h1>
+        <div class="category-actions">
+          <button onclick="openCollectionModal('add')">Add New Collection</button>
+          <button class="refresh-btn" style="margin:0" onclick="loadCollections()">Refresh List</button>
+        </div>
+
+        <div class="data-table-container">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Name</th>
+                <th style="width: 40%;">Description</th>
+                <th>Details</th>
+                <th>Image</th>
+                <th>Created At</th>
+                <th style="text-align: right;">Actions</th>
+              </tr>
+            </thead>
+            <tbody id="collectionTableBody">
+              <!-- Collections will be loaded here -->
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- USERS & ROLES -->
+      <section id="usersSection" class="dashboard-section">
+        <h1>Manage Users & Roles</h1>
+        <div class="tab-group">
+          <button class="tab-btn active" id="tabCustomers" onclick="loadUsers('customers')">Customers</button>
+          <button class="tab-btn" id="tabAdmins" onclick="loadUsers('admins')">Admins</button>
+        </div>
+        <div class="category-actions">
+          <button id="addAdminBtn" class="hidden" onclick="openAddAdminModal()">Add Admin</button>
+          <button onclick="loadUsers()">Refresh Users</button>
+        </div>
+
+        <div class="data-table-container">
+          <table class="data-table">
+            <thead>
+              <tr id="userTableHeaderRow">
+                <th>Name</th>
+                <th>Mobile</th>
+                <th>Email</th>
+                <th>Status</th>
+                <th style="text-align: right;">Actions</th>
+              </tr>
+            </thead>
+            <tbody id="userTableBody">
+              <!-- Users will be loaded here -->
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- ORDERS -->
+      <section id="ordersSection" class="dashboard-section">
+        <h1>Orders Management</h1>
+        <div class="category-actions">
+          <button class="refresh-btn" style="margin:0" onclick="loadOrders()">Refresh Orders</button>
+        </div>
+
+        <div class="data-table-container">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Full Name</th>
+                <th>Mobile</th>
+                <th>Placed On</th>
+                <th>Status</th>
+                <th>Total</th>
+                <th style="text-align: right;">Actions</th>
+              </tr>
+            </thead>
+            <tbody id="adminOrderTableBody">
+              <!-- Orders will be loaded here -->
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- SHIPMENTS -->
+      <section id="shipmentsSection" class="dashboard-section">
+        <h1>Shipments Management</h1>
+        <div class="category-actions">
+          <button class="refresh-btn" style="margin:0" onclick="loadShipments()">Refresh Shipments</button>
+        </div>
+
+        <div class="data-table-container">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Shipment ID</th>
+                <th>Carrier</th>
+                <th>Tracking</th>
+                <th>Status</th>
+                <th style="text-align: right;">Actions</th>
+              </tr>
+            </thead>
+            <tbody id="shipmentTableBody">
+              <!-- Shipments will be loaded here -->
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- PRODUCTS -->
+      <section id="productsSection" class="dashboard-section">
+        <h1>Products Management</h1>
+        <div class="category-actions">
+          <button onclick="openProductModal('add')">Add New Product</button>
+          <button class="refresh-btn" style="margin:0" onclick="loadProducts()">Refresh Products</button>
+        </div>
+
+        <div class="data-table-container scrollable-table">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Name</th>
+                <th>3D Model</th>
+                <th>QR Code</th>
+                <th>Price</th>
+                <th>Images</th>
+                <th>Category</th>
+                <th>Collection</th>
+                <th>Stock</th>
+                <th>Dimensions</th>
+                <th>Dim Image</th>
+                <th>Description</th>
+                <th style="text-align: right;">Actions</th>
+              </tr>
+            </thead>
+            <tbody id="productTableBody">
+              <!-- Products will be loaded here -->
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- INVENTORY -->
+      <section id="inventorySection" class="dashboard-section">
+        <h1>Inventory Management</h1>
+        <div class="category-actions">
+          <button onclick="openInventoryModal('link')">Link Product</button>
+          <button class="refresh-btn" style="margin:0" onclick="loadInventoryItems()">Refresh Inventory</button>
+        </div>
+
+        <div class="data-table-container">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Product</th>
+                <th>Quantity</th>
+                <th>Available</th>
+                <th>Threshold</th>
+                <th>Status</th>
+                <th style="text-align: right;">Actions</th>
+              </tr>
+            </thead>
+            <tbody id="inventoryTableBody">
+              <!-- Inventory items will be loaded here -->
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- MARKETING -->
+      <section id="marketingSection" class="dashboard-section">
+        <h1>Marketing Dashboard</h1>
+
+        <!-- Coupon Panel -->
+        <div id="marketingCouponPanel" class="marketing-sub-panel">
+          <h2>Create Coupon Code</h2>
+          <div class="form-card" style="max-width: 500px;">
+            <input id="marketingCouponPromoId" placeholder="Promotion ID" />
+            <input id="marketingCouponCode" placeholder="Coupon Code (e.g. SUMMER20)" />
+            <input id="marketingCouponLimit" type="number" placeholder="Usage Limit" />
+            <button onclick="createCoupon()">Create Coupon</button>
+          </div>
+        </div>
+
+        <!-- Promotion Panel -->
+        <div id="marketingPromotionPanel" class="marketing-sub-panel hidden">
+          <h2>Create Promotion</h2>
+          <div class="form-card" style="max-width: 500px;">
+            <input id="marketingPromoName" placeholder="Promotion Name" />
+            <input id="marketingPromoDesc" placeholder="Description" />
+            <select id="marketingPromoType">
+              <option value="PERCENTAGE">Percentage</option>
+              <option value="FIXED">Fixed Amount</option>
+            </select>
+            <input id="marketingPromoValue" type="number" placeholder="Value" />
+            <button onclick="createPromotion()">Create Promotion</button>
+          </div>
+        </div>
+
+        <!-- Analytics Panel -->
+        <div id="marketingAnalyticsPanel" class="marketing-sub-panel hidden">
+          <h2>Campaign Analytics</h2>
+          <div class="grid">
+            <div class="stat"><span>Total Promotions</span><strong id="promoTotal">-</strong></div>
+            <div class="stat"><span>Active Promotions</span><strong id="promoActive">-</strong></div>
+            <div class="stat"><span>Total Coupons</span><strong id="couponTotal">-</strong></div>
+            <div class="stat"><span>Marketing Orders</span><strong id="marketingOrders">-</strong></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Modals for Collections and Products -->
+      <!-- Collection Modal -->
+      <div id="collectionModal" class="modal-overlay hidden">
+        <div class="modal-content">
+          <span class="close-modal" onclick="closeCollectionModal()">&times;</span>
+          <h3 id="collectionModalTitle">Add Collection</h3>
+          <div class="form-card" style="margin-bottom:0">
+            <input type="hidden" id="modalCollectionId" />
+            <input id="modalCollectionName" placeholder="Collection name" />
+            <input id="modalCollectionDescription" placeholder="Description" />
+            <input id="modalCollectionMaterial" placeholder="Material" />
+            <input id="modalCollectionTags" placeholder="Tags (comma separated)" />
+
+            <label class="custom-file-upload">
+              <input type="file" id="modalCollectionImageFile" accept="image/*"
+                onchange="previewAndUploadImage('modalCollectionImageFile','modalCollectionImageUrl','modalCollImgPreview','modalCollImgStatus')" />
+              <i class="ri-upload-2-line"></i> Choose Collection Image
+            </label>
+            <input type="hidden" id="modalCollectionImageUrl" />
+            <img id="modalCollImgPreview" class="preview-img" style="margin-top:10px" />
+            <span id="modalCollImgStatus" class="upload-status"></span>
+
+            <div style="margin-top: 25px; display: flex; justify-content: flex-end;">
+              <button id="modalCollectionSubmitBtn" onclick="submitCollection()">Save Collection</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Product Modal (Expanded) -->
+      <div id="productModal" class="modal-overlay hidden">
+        <div class="modal-content" style="max-width: 600px;">
+          <span class="close-modal" onclick="closeProductModal()">&times;</span>
+          <h3 id="productModalTitle">Add Product</h3>
+          <div class="form-card" style="margin-bottom:0">
+            <input type="hidden" id="modalProductId" />
+
+            <div style="display:grid; grid-template-columns: 1fr 1fr; gap: 15px;">
+              <div>
+                <label>Category</label>
+                <select id="modalProductCategory"></select>
+              </div>
+              <div>
+                <label>Collection</label>
+                <select id="modalProductCollection">
+                  <option value="">No Collection</option>
+                </select>
+              </div>
+            </div>
+
+            <input id="modalProductName" placeholder="Product name" />
+            <textarea id="modalProductDescription" placeholder="Description"
+              style="width:100%; height:80px; border-radius:13px; border:none; background:rgba(157, 141, 127, 0.48); padding:15px; margin-bottom:15px; font-family:inherit; font-size:18px; color:#534C42;"></textarea>
+
+            <div style="display:grid; grid-template-columns: 1fr 1fr; gap: 15px;">
+              <input id="modalProductPrice" type="number" placeholder="Price (DZD)" />
+              <input id="modalProductStock" type="number" placeholder="Stock Quantity" />
+            </div>
+
+            <div style="margin-top:10px;">
+              <label style="display:block; font-weight:700; margin-bottom:6px; color:#534C42;">Dimensions</label>
+              <textarea id="modalProductDimensions"
+                placeholder="Enter each dimension on its own line&#10;e.g.&#10;Length: 120 cm&#10;Width: 80 cm&#10;Height: 45 cm"
+                style="width:100%; min-height:90px; border-radius:13px; border:none;
+                       background:rgba(157,141,127,0.48); padding:12px 16px;
+                       font-family:inherit; font-size:16px; color:#534C42;
+                       resize:vertical; line-height:1.5;"></textarea>
+            </div>
+
+            <div style="margin-top:10px;">
+              <label class="custom-file-upload">
+                <input type="file" id="modalProductDimImageFile" accept="image/*"
+                  onchange="previewAndUploadImage('modalProductDimImageFile','modalProductDimImageUrl','modalDimImgPreview','modalDimImgStatus')" />
+                <i class="ri-ruler-2-line"></i> Dimension Image
+              </label>
+            </div>
+            <input type="hidden" id="modalProductDimImageUrl" />
+            <img id="modalDimImgPreview" class="preview-img" style="margin-top:10px" />
+            <span id="modalDimImgStatus" class="upload-status"></span>
+
+            <div style="display:grid; grid-template-columns: 1fr 1fr; gap: 15px; margin-top:10px;">
+              <label class="custom-file-upload">
+                <input type="file" id="modalProductGLBFile" accept=".glb,.usdz" onchange="uploadGLBFile(this)" />
+                <i class="ri-box-3-line"></i> Upload 3D Model (.glb, .usdz)
+              </label>
+              <label class="custom-file-upload">
+                <input type="file" id="modalProductQRFile" accept="image/*"
+                  onchange="previewAndUploadImage('modalProductQRFile','modalProductQRUrl','modalQRImgPreview','modalQRImgStatus')" />
+                <i class="ri-qr-code-line"></i> QR Code
+              </label>
+            </div>
+            <input type="hidden" id="modalProductGLBUrl" />
+            <input type="hidden" id="modalProductQRUrl" />
+            <img id="modalQRImgPreview" class="preview-img" style="margin-top:10px" />
+            <span id="modalQRImgStatus" class="upload-status"></span>
+
+
+            <h4 style="margin:15px 0 5px">Product Gallery (Primary + 2 more)</h4>
+            <div class="file-row">
+              <label class="custom-file-upload">
+                <input type="file" id="modalProductImageFile" accept="image/*" multiple
+                  onchange="handleProductImageFiles(this)" />
+                <i class="ri-upload-2-line"></i> Importer fichier
+              </label>
+            </div>
+            <div id="imageSlotList" style="display:flex; flex-wrap:wrap; gap:10px; margin-top:10px"></div>
+
+            <!-- ── Options Builder ───────────────────────────────── -->
+            <div style="margin-top:20px;">
+              <h4 style="margin:0 0 10px; color:#534C42; font-size:17px;">
+                <i class="ri-list-settings-line"></i> Product Options
+                <small style="font-weight:400; font-size:13px; color:#9D8D7F; margin-left:8px;">(e.g. Color, Material,
+                  Wood Type)</small>
+              </h4>
+              <div style="display:flex; gap:10px; align-items:center; flex-wrap:wrap; margin-bottom:12px;">
+                <input id="optionLabelInput" placeholder="Option name (e.g. Color)" style="flex:1; min-width:130px; height:46px; border-radius:10px; border:none;
+                         background:rgba(157,141,127,0.35); padding:0 14px;
+                         font-family:inherit; font-size:15px; color:#534C42;" />
+                <input id="optionValuesInput" placeholder="Values, comma-separated (e.g. Walnut, Oak)" style="flex:2; min-width:190px; height:46px; border-radius:10px; border:none;
+                         background:rgba(157,141,127,0.35); padding:0 14px;
+                         font-family:inherit; font-size:15px; color:#534C42;" />
+                <button type="button" onclick="addOptionGroup()" style="height:46px; padding:0 18px; border-radius:10px; border:none;
+                         background:#9D8D7F; color:#fff; font-family:inherit;
+                         font-size:15px; font-weight:700; cursor:pointer; white-space:nowrap;">
+                  + Add
+                </button>
+              </div>
+              <div id="optionGroupsList" style="display:flex; flex-direction:column; gap:10px;"></div>
+              <input type="hidden" id="modalProductOptions" />
+            </div>
+
+            <div style="margin-top: 25px; display: flex; justify-content: flex-end;">
+              <button id="modalProductSubmitBtn" onclick="submitProduct()">Save Product</button>
+            </div>
+          </div>
+        </div>
+      </div>
+      <!-- Category Modal -->
+      <div id="categoryModal" class="modal-overlay hidden">
+        <div class="modal-content">
+          <span class="close-modal" onclick="closeCategoryModal()">&times;</span>
+          <h3 id="modalTitle">Category</h3>
+          <div class="form-card" style="margin-bottom:0">
+            <input type="hidden" id="modalCategoryId" />
+            <input id="modalCategoryName" placeholder="Category name" />
+            <textarea id="modalCategoryDescription" placeholder="Description"
+              style="width:100%; height:80px; border-radius:13px; border:none; background:rgba(157, 141, 127, 0.48); padding:15px; margin-bottom:15px; font-family:inherit; font-size:18px; color:#534C42;"></textarea>
+
+            <label class="custom-file-upload">
+              <input type="file" id="modalCategoryImageFile" accept="image/*"
+                onchange="previewAndUploadImage('modalCategoryImageFile','modalCategoryImageUrl','modalCatImgPreview','modalCatImgStatus')" />
+              <i class="ri-upload-2-line"></i> Choose Category Image
+            </label>
+            <input type="hidden" id="modalCategoryImageUrl" />
+            <img id="modalCatImgPreview" class="preview-img" style="margin-top:10px" />
+            <span id="modalCatImgStatus" class="upload-status"></span>
+
+            <div style="margin-top: 25px; display: flex; justify-content: flex-end;">
+              <button id="modalSubmitBtn" onclick="submitCategory()">Save Category</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- User Modal -->
+      <div id="userModal" class="modal-overlay hidden">
+        <div class="modal-content">
+          <span class="close-modal" onclick="closeUserModal()">&times;</span>
+          <h3 id="userModalTitle">Manage User</h3>
+          <div class="form-card" style="margin-bottom:0">
+            <input type="hidden" id="modalUserId" />
+
+            <div id="modalStaffSection" class="hidden">
+              <p>Set staff status for <strong id="modalUserEmailStaff"></strong></p>
+              <select id="modalStaffValue">
+                <option value="true">Staff</option>
+                <option value="false">Customer</option>
+              </select>
+              <button onclick="setStaffStatus()">Update Status</button>
+            </div>
+
+            <div id="modalStatusSection" class="hidden">
+              <p>Account status for <strong id="modalUserEmailStatus"></strong></p>
+              <select id="modalActiveValue">
+                <option value="ACTIVE">Active</option>
+                <option value="BLOCKED">Blocked</option>
+              </select>
+              <button onclick="setUserActiveStatus()">Update Status</button>
+            </div>
+
+            <div id="modalRoleSection" class="hidden">
+              <p><span id="modalRoleActionType"></span> role for <strong id="modalUserEmailRole"></strong></p>
+              <select id="modalRoleValue">
+                <option value="Stock Manager">Stock Manager</option>
+                <option value="Delivery Manager">Delivery Manager</option>
+                <option value="Marketing Manager">Marketing Manager</option>
+                <option value="Inventory Manager">Inventory Manager</option>
+              </select>
+              <button id="modalRoleBtn" onclick="handleRoleAction()">Update Role</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- User Details Modal -->
+      <div id="userDetailsModal" class="modal-overlay hidden">
+        <div class="modal-content" style="max-width: 600px;">
+          <span class="close-modal" onclick="closeUserDetailsModal()">&times;</span>
+          <h3 id="userDetailsTitle">User Details</h3>
+          <div class="form-card" style="margin-bottom:0">
+            <div id="userDetailsContent">Loading...</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Inventory Modal -->
+      <div id="inventoryModal" class="modal-overlay hidden">
+        <div class="modal-content">
+          <span class="close-modal" onclick="closeInventoryModal()">&times;</span>
+          <h3 id="inventoryModalTitle">Inventory Action</h3>
+          <div class="form-card" style="margin-bottom:0">
+            <input type="hidden" id="modalInventoryId" />
+
+            <div id="modalLinkSection" class="hidden">
+              <input id="modalInventoryProductId" placeholder="Product ID" />
+              <input id="modalInventoryQuantity" type="number" placeholder="Initial Quantity" />
+              <input id="modalInventoryThreshold" type="number" placeholder="Low Stock Threshold" />
+              <button onclick="linkProductToInventory()">Link Product</button>
+            </div>
+
+            <div id="modalActionSection" class="hidden">
+              <p>Product: <strong id="modalInventoryProductName"></strong></p>
+              <select id="modalStockActionType">
+                <option value="ADD">Add Stock</option>
+                <option value="REMOVE">Remove Stock</option>
+                <option value="SET">Set Absolute Stock</option>
+              </select>
+              <input id="modalStockActionQuantity" type="number" placeholder="Quantity" />
+              <input id="modalStockActionReason" placeholder="Reason (optional)" />
+              <button onclick="performStockAction()">Submit Action</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Order Status Modal -->
+      <div id="orderStatusModal" class="modal-overlay hidden">
+        <div class="modal-content">
+          <span class="close-modal" onclick="closeOrderModal()">&times;</span>
+          <h3>Update Order Status</h3>
+          <div class="form-card" style="margin-bottom:0">
+            <p>Order ID: <strong id="displayModalOrderId"></strong></p>
+            <input type="hidden" id="modalOrderId" />
+            <input type="hidden" id="modalOrderSource" />
+            <select id="modalOrderStatusValue">
+              <option value="CREATED">Created</option>
+              <option value="PAID">Paid</option>
+              <option value="PREPARING">Preparing</option>
+              <option value="SHIPPED">Shipped</option>
+              <option value="DELIVERED">Delivered</option>
+              <option value="CANCELED">Canceled</option>
+              <option value="REFUNDED">Refunded</option>
+            </select>
+            <button onclick="submitOrderStatus()">Update Status</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Order Details Modal -->
+      <div id="adminOrderDetailsModal" class="modal-overlay hidden">
+        <div class="modal-content" style="max-width: 700px;">
+          <span class="close-modal" onclick="closeAdminOrderDetailModal()">&times;</span>
+          <h3>Order Details</h3>
+          <div id="adminOrderDetailContent" class="form-card" style="margin-bottom:0">
+            <!-- Dynamic Content -->
+          </div>
+        </div>
+      </div>
+
+      <!-- Shipment Modal -->
+      <div id="shipmentModal" class="modal-overlay hidden">
+        <div class="modal-content">
+          <span class="close-modal" onclick="closeShipmentModal()">&times;</span>
+          <h3>Update Shipment</h3>
+          <div class="form-card" style="margin-bottom:0">
+            <p>Shipment ID: <strong id="displayModalShipmentId"></strong></p>
+            <input type="hidden" id="modalShipmentId" />
+            <input id="modalShipmentCarrier" placeholder="Carrier Name" />
+            <input id="modalShipmentTracking" placeholder="Tracking Number" />
+            <select id="modalShipmentStatusValue">
+              <option value="PENDING">Pending</option>
+              <option value="IN_TRANSIT">In Transit</option>
+              <option value="DELIVERED">Delivered</option>
+              <option value="FAILED">Failed</option>
+            </select>
+            <button onclick="submitShipmentUpdate()">Update Shipment</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Marketing Modal -->
+      <div id="marketingModal" class="modal-overlay hidden">
+        <div class="modal-content">
+          <span class="close-modal" onclick="closeMarketingModal()">&times;</span>
+          <h3 id="marketingModalTitle">Marketing Action</h3>
+          <div class="form-card" style="margin-bottom:0">
+            <div id="modalPromotionSection" class="hidden">
+              <input id="modalPromoName" placeholder="Promotion Name" />
+              <input id="modalPromoDescription" placeholder="Description" />
+              <select id="modalPromoType">
+                <option value="PERCENTAGE">Percentage</option>
+                <option value="FIXED">Fixed Amount</option>
+              </select>
+              <input id="modalPromoValue" type="number" placeholder="Value" />
+              <button onclick="createPromotion()">Create Promotion</button>
+            </div>
+            <div id="modalCouponSection" class="hidden">
+              <input id="modalCouponPromotionId" placeholder="Promotion ID" />
+              <input id="modalCouponCode" placeholder="Coupon Code" />
+              <input id="modalCouponLimit" type="number" placeholder="Usage Limit" />
+              <button onclick="createCoupon()">Create Coupon</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Add Admin Modal -->
+      <div id="addAdminModal" class="modal-overlay hidden">
+        <div class="modal-content">
+          <span class="close-modal" onclick="closeAddAdminModal()">&times;</span>
+          <h3>Add New Admin</h3>
+          <div class="form-card" style="margin-bottom:0">
+            <input id="addAdminFullName" placeholder="Full Name" />
+            <input id="addAdminUsername" placeholder="Username" />
+            <input id="addAdminEmail" type="email" placeholder="Email" />
+            <input id="addAdminPassword" type="password" placeholder="Password" />
+            <input id="addAdminPhone" placeholder="Phone (optional)" />
+            <button onclick="submitAddAdmin()">Create Admin</button>
+          </div>
+        </div>
+      </div>
+    </main>
+
+
+    <script src="renderer.js"></script>
+</body>
+
+</html>

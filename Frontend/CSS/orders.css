@@ -1,0 +1,154 @@
+.orders-main-container {
+    max-width: 1260px;
+    margin: 60px auto;
+    display: flex;
+    flex-direction: column;
+    gap: 30px;
+    padding: 0 20px;
+}
+
+h2 {
+    font-family: 'Gayathri', sans-serif;
+    font-weight: 700;
+    font-size: 40px;
+    color: #534C42;
+}
+
+.orders-content {
+    width: 100%;
+    overflow-x: auto;
+}
+
+.cart-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-family: 'Gayathri', sans-serif;
+    border: 1px solid #534C42;
+}
+
+.cart-table th {
+    font-size: 18px;
+    font-weight: 700;
+    color: #534C42;
+    padding: 20px;
+    text-align: left;
+    border-bottom: 2px solid #534C42;
+    background-color: #FFFFFF;
+}
+
+.cart-table td {
+    padding: 20px;
+    font-size: 18px;
+    color: #534C42;
+    border-bottom: 1px solid #534C42;
+    text-align: left;
+}
+
+.price {
+    font-weight: 700;
+}
+
+.cart-table td:last-child,
+.cart-table td:nth-last-child(2) {
+    width: 100px;
+    text-align: center;
+}
+
+.empty-orders-state {
+    text-align: center;
+    padding: 50px 20px;
+    border: 1px dashed #534C42;
+    margin-top: 20px;
+}
+
+.empty-orders-state p {
+    font-family: 'Gayathri', sans-serif;
+    font-size: 24px;
+    color: #534C42;
+    margin-bottom: 25px;
+}
+
+.shop-now-btn {
+    display: inline-block;
+    padding: 12px 30px;
+    background-color: #534C42;
+    color: #FFFFFF;
+    text-decoration: none;
+    font-family: 'Gayathri', sans-serif;
+    font-weight: 700;
+    border-radius: 5px;
+    transition: background 0.3s ease;
+}
+
+.shop-now-btn:hover {
+    background-color: #9D8D7F;
+}
+
+@media (max-width: 768px) {
+
+    .cart-table td,
+    .cart-table th {
+        padding: 15px 10px;
+        font-size: 16px;
+    }
+}
+
+.cancel-order-btn {
+    padding: 8px 16px;
+    background-color: #c38380;
+    color: white;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    font-family: 'Gayathri', sans-serif;
+    font-weight: 700;
+    font-size: 14px;
+    transition: background 0.3s ease;
+}
+
+.cancel-order-btn:hover {
+    background-color: #985956;
+}
+
+.status {
+    padding: 4px 10px;
+    border-radius: 20px;
+    font-size: 14px;
+    font-weight: 700;
+    text-transform: uppercase;
+}
+
+.status-created {
+    background: #8a6c5f;
+    color: #fff;
+}
+
+.status-paid {
+    background: #bfa38a;
+    color: #fff;
+}
+
+.status-preparing {
+    background: #e0d9cf;
+    color: #fff;
+}
+
+.status-shipped {
+    background: #544339;
+    color: #fff;
+}
+
+.status-delivered {
+    background: #f5e9d3;
+    color: #fff;
+}
+
+.status-canceled {
+    background: #c38380;
+    color: #fff;
+}
+
+.status-refunded {
+    background: #d8b79f;
+    color: #fff;
+}

@@ -1,0 +1,188 @@
+.addresses-section {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    align-self: flex-start;
+    margin-top: 0;
+}
+
+.address-page-title {
+    font-family: 'Gayathri';
+    font-weight: 700;
+    font-size: 45px;
+    line-height: 1;
+    color: #534C42;
+    margin-top: 0;
+    margin-bottom: 40px;
+    text-align: left;
+}
+
+.address-list {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 25px;
+    padding-top: 0;
+}
+
+.address-card {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: 100%;
+    max-width: 619px;
+    min-height: 74px;
+    background: rgba(157, 141, 127, 0.48);
+    border-radius: 17px;
+    padding: 12px 20px;
+    position: relative;
+    color: #534C42;
+}
+
+.arrow-circle {
+    width: 46px;
+    height: 46px;
+    background: #FFFFFF;
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    cursor: pointer;
+    transition: transform 0.2s ease;
+}
+
+.arrow-circle:hover {
+    transform: scale(1.1);
+}
+
+.arrow-circle img {
+    width: 18px;
+    height: 18px;
+}
+
+.add-address-btn {
+    margin-top: 15px;
+    box-sizing: border-box;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+    max-width: 619px;
+    height: 62px;
+    background: #FFFFFF;
+    border: 1px solid #534C42;
+    border-radius: 113px;
+    text-decoration: none;
+    transition: background 0.3s ease;
+}
+
+.add-address-btn span {
+    font-family: 'Gayathri';
+    font-weight: 700;
+    font-size: 23px;
+    color: #534C42;
+}
+
+.add-address-btn:hover {
+    background: rgba(83, 76, 66, 0.05);
+}
+
+.address-form-box {
+    width: 100%;
+    max-width: 619px;
+    background: #af9f911c;
+    border-radius: 17px;
+    padding: 30px;
+    box-sizing: border-box;
+    margin-top: 20px;
+}
+
+.form-group {
+    margin-bottom: 20px;
+}
+
+.form-group label {
+    display: block;
+    font-family: 'Gayathri';
+    font-weight: 700;
+    font-size: 22px;
+    color: #534C42;
+    margin-bottom: 5px;
+}
+
+.address-input {
+    width: 100%;
+    height: 50px;
+    background: rgba(157, 141, 127, 0.48);
+    border-radius: 13px;
+    border: none;
+    padding: 0 20px;
+    font-family: 'Gayathri';
+    font-size: 20px;
+    color: #534C42;
+    box-sizing: border-box;
+}
+
+.address-input::placeholder {
+    color: rgba(0, 0, 0, 0.43);
+}
+
+.form-actions {
+    display: flex;
+    gap: 20px;
+    justify-content: center;
+    margin-top: 30px;
+}
+
+.btn-submit, .btn-cancel, .btn-delete {
+    margin-top: 10px;
+    width: 159px;
+    height: 45px;
+    background: #9D8D7F;
+    border-radius: 10px;
+    border: none;
+    font-family: 'Gayathri';
+    font-weight: 700;
+    font-size: 20px;
+    color: #FFFFFF;
+    cursor: pointer;
+    transition: opacity 0.2s;
+}
+
+.btn-submit:hover, .btn-cancel:hover, .btn-delete:hover {
+    opacity: 0.8;
+}
+
+.modify-form-box {
+    width: 100%;
+    max-width: 619px;
+    background: #af9f911c;
+    border-radius: 17px;
+    padding: 30px;
+    box-sizing: border-box;
+    margin-top: 10px;
+    margin-bottom: 20px;
+    display: none;
+}
+
+.form-title {
+    font-family: 'Gayathri';
+    font-weight: 700;
+    font-size: 32px;
+    color: #534C42;
+    margin-bottom: 25px;
+    border-bottom: 2px solid rgba(83, 76, 66, 0.2);
+    padding-bottom: 10px;
+    text-align: left;
+}
+
+@media (max-width: 1100px) {
+    .address-page-title {
+        text-align: center;
+        width: 100%;
+    }
+
+    .address-card, .add-address-btn {
+        max-width: 100%;
+    }
+}

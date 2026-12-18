@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Addresses - Celestra</title>
+    <link rel="stylesheet" href="CSS/style.css">
+    <link rel="stylesheet" href="CSS/auth.css">
+    <link rel="stylesheet" href="CSS/addresses.css">
+    <link href="https://fonts.googleapis.com/css2?family=Gayathri:wght@400;700&family=Lavishly+Yours&display=swap"
+        rel="stylesheet">
+</head>
+
+<body>
+    <div id="Login-Header">
+        <header>
+            <div id="nav-menu">
+                <nav>
+                    <ul>
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="catalog.html">Catalog</a></li>
+                        <li><a href="about.html">About</a></li>
+                        <li><a href="contact.html">Contact</a></li>
+                        <li><a href="collections.html">Collections</a></li>
+                    </ul>
+                </nav>
+            </div>
+            <div id="Logo">
+                <a href="index.html">
+                    <h1>Celestra</h1>
+                </a>
+            </div>
+            <div class="header-right">
+                <div class="search-container">
+                    <input type="text" class="search-input" placeholder="Search ...">
+                    <button type="button" class="search-icon">
+                        <img src="Icons/search.svg" alt="search">
+                    </button>
+                </div>
+                <div id="icons">
+                    <a href="wishlist.html"><img src="Icons/heart.svg" alt="Wishlist" class="icons"></a>
+                    <a href="cart.html" class="cart-icon-container">
+                        <img src="Icons/shopping-cart.svg" alt="Cart" class="icons">
+                        <span class="cart-badge">0</span>
+                    </a>
+                    <a href="profile.html"><img src="Icons/user.svg" alt="Account" class="icons"></a>
+                </div>
+            </div>
+        </header>
+        <div class="login-hero-text">
+            <h1>PROFILE</h1>
+        </div>
+    </div>
+
+    <main class="login-container">
+        <div class="login-content">
+            <div class="login-image-wrapper">
+                <img src="img/Products/p9.jpg" alt="Interior Design" class="login-main-image">
+            </div>
+
+            <div class="login-form-section addresses-section">
+                <h2 class="address-page-title">My addresses</h2>
+
+                <div class="address-list" id="address-list-container"></div>
+
+                <button id="show-address-form" class="add-address-btn">
+                    <span>Add a new address</span>
+                </button>
+
+                <form id="address-form-container" class="address-form-box" style="display: none;">
+                    <h3 class="form-title">Add New Address</h3>
+                    <div class="form-row" style="display: flex; gap: 10px;">
+                        <div class="form-group" style="flex: 1;">
+                            <label for="address-label">Label</label>
+                            <input type="text" id="address-label" class="address-input" placeholder="Home, Office..."
+                                required>
+                        </div>
+                        <div class="form-group" style="flex: 1;">
+                            <label for="city">City</label>
+                            <input type="text" id="city" class="address-input" placeholder="Constantine" required>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="street">Street</label>
+                        <input type="text" id="street" class="address-input" placeholder="Street name, building..."
+                            required>
+                    </div>
+                    <div class="form-row" style="display: flex; gap: 10px;">
+                        <div class="form-group" style="flex: 1;">
+                            <label for="zip">ZIP Code</label>
+                            <input type="text" id="zip" class="address-input" placeholder="25000" required>
+                        </div>
+                        <div class="form-group" style="flex: 1;">
+                            <label for="country">Country</label>
+                            <input type="text" id="country" class="address-input" value="Algeria" required>
+                        </div>
+                    </div>
+
+                    <div class="form-actions">
+                        <button type="submit" class="btn-submit">Add Address</button>
+                        <button type="button" id="hide-address-form" class="btn-cancel">Cancel</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <div class="footer-background"></div>
+        <div class="footer-shadow"></div>
+        <div class="footer-content">
+            <div class="footer-top">
+                <div class="footer-logo">Celestra</div>
+            </div>
+            <div class="footer-bottom">
+                <div class="footer-section contact-info">
+                    <h4 class="footer-title">Contact</h4>
+                    <p>Address: Université Constantine 2 - Nouvelle ville Ali Mendjeli</p>
+                    <p>Phone: 0557 12 05 06</p>
+                    <p>Hours: 8:00-20:00, Sat-Thu</p>
+                </div>
+                <div class="footer-section social-section">
+                    <h4>Follow us</h4>
+                    <div class="social-icons">
+                        <a href="#" class="social-icon"><img src="Icons/instagram.svg" alt="instagram"></a>
+                        <a href="#" class="social-icon"><img src="Icons/facebook.svg" alt="facebook"></a>
+                        <a href="#" class="social-icon"><img src="Icons/whatsapp.svg" alt="whatsapp"></a>
+                    </div>
+                </div>
+                <div class="footer-section about-links">
+                    <h4 class="footer-title">About</h4>
+                    <p><a href="about.html">About Us</a></p>
+                    <p><a href="#">Delivery Information</a></p>
+                    <p><a href="contact.html">Contact Us</a></p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="JS/api.js"></script>
+    <script src="JS/main.js"></script>
+    <script src="JS/addresses.js"></script>
+</body>
+
+</html>

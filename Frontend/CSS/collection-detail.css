@@ -1,0 +1,255 @@
+/* Collection Detail Header */
+.collection-header {
+    position: relative;
+    width: 100%;
+    height: 340px;
+    background: url('../img/Interface/Header-img-2.jpg') no-repeat center/cover;
+    display: flex;
+    flex-direction: column;
+}
+
+.collection-header::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.6);
+    z-index: 1;
+}
+
+.collection-hero-text {
+    position: relative;
+    z-index: 2;
+    margin: auto;
+    text-align: center;
+}
+
+.collection-hero-text h1 {
+    font-family: 'Gayathri';
+    font-weight: 700;
+    font-size: 45px;
+    letter-spacing: 2px;
+    color: #FFFFFF;
+    text-transform: uppercase;
+    margin-top: 50px;
+}
+
+/* Collection Detail Page */
+.collection-detail-page {
+    max-width: 1440px;
+    margin: 0 auto;
+    padding: 60px 80px;
+}
+
+/* Collection Details Section */
+.collection-details {
+    margin-bottom: 60px;
+}
+
+.collection-stats {
+    display: flex;
+    gap: 40px;
+    justify-content: center;
+    margin-bottom: 40px;
+    padding-bottom: 30px;
+    border-bottom: 1px solid #e0e0e0;
+}
+
+.stat-item {
+    text-align: center;
+}
+
+.stat-number {
+    display: block;
+    font-family: 'Gayathri';
+    font-weight: 700;
+    font-size: 36px;
+    color: #534C42;
+}
+
+.stat-label {
+    font-family: 'Gayathri';
+    font-size: 16px;
+    color: #7D7468;
+}
+
+.collection-description-full {
+    margin-bottom: 30px;
+    font-family: 'Gayathri';
+    font-size: 20px;
+    line-height: 1.6;
+    color: #333333;
+    text-align: center;
+    max-width: 900px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.collection-tags {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+    justify-content: center;
+    margin-bottom: 40px;
+}
+
+.tag {
+    padding: 8px 20px;
+    background: #F5F5F5;
+    border: 1px solid #e0e0e0;
+    border-radius: 30px;
+    font-family: 'Gayathri';
+    font-size: 14px;
+    color: #534C42;
+}
+
+.collection-materials {
+    text-align: center;
+    margin-top: 20px;
+}
+
+.collection-materials h4 {
+    font-family: 'Gayathri';
+    font-weight: 700;
+    font-size: 24px;
+    color: #534C42;
+    margin-bottom: 20px;
+}
+
+.materials-list {
+    list-style: none;
+    padding: 0;
+    display: flex;
+    gap: 15px;
+    flex-wrap: wrap;
+    justify-content: center;
+}
+
+.materials-list li {
+    padding: 8px 20px;
+    background: #FFFFFF;
+    border: 1px solid #e0e0e0;
+    border-radius: 30px;
+    font-family: 'Gayathri';
+    font-size: 14px;
+    color: #534C42;
+}
+
+/* Products Section */
+.products-section {
+    margin-top: 40px;
+}
+
+.products-section .section-title {
+    font-family: 'Gayathri';
+    font-weight: 700;
+    font-size: 34px;
+    color: #534C42;
+    margin-bottom: 40px;
+    text-align: center;
+}
+
+.products-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 30px;
+    /* Center the grid items horizontally */
+    justify-content: center;
+    /* Ensure individual items are centered if they don't fill the column width */
+    justify-items: center;
+}
+
+/* Pagination */
+.numeration {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 15px;
+    margin-top: 50px;
+}
+
+.page-num,
+.page-arrow {
+    width: 50px;
+    height: 50px;
+    background: #D9D9D9;
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-family: 'Gayathri';
+    font-weight: 600;
+    font-size: 20px;
+    color: #534C42;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.page-num.active {
+    background: #534C42;
+    color: #FFFFFF;
+}
+
+.page-arrow.disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+.page-dots {
+    font-size: 20px;
+    color: #534C42;
+}
+
+/* Empty and Error Messages */
+.empty-message,
+.error-message {
+    text-align: center;
+    font-family: 'Gayathri';
+    font-size: 24px;
+    color: #534C42;
+    padding: 60px;
+}
+
+@media (max-width: 1024px) {
+    .products-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .collection-detail-page {
+        padding: 40px;
+    }
+
+    .collection-hero-text h1 {
+        font-size: 40px;
+    }
+
+    .collection-main-image {
+        max-width: 100%;
+    }
+}
+
+@media (max-width: 768px) {
+    .products-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .collection-stats {
+        gap: 20px;
+        flex-wrap: wrap;
+    }
+
+    .stat-number {
+        font-size: 28px;
+    }
+
+    .collection-description-full {
+        font-size: 16px;
+    }
+
+    .collection-header {
+        height: 200px;
+    }
+
+    .collection-hero-text h1 {
+        font-size: 32px;
+    }
+}

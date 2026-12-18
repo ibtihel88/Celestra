@@ -1,0 +1,31 @@
+# Python
+venv/
+__pycache__/
+*.pyc
+*.sqlite3
+db.sqlite3
+
+# Django
+media/
+staticfiles/
+
+# Secrets & local notes
+.env
+.env.example
+Admins.txt
+
+# Node / Electron
+node_modules/
+npm-debug.log
+desktop_app/node_modules/
+desktop_app/dist/
+dist/
+*.exe
+
+# IDE & OS
+.vscode/
+.DS_Store
+Thumbs.db
+
+# Tooling
+.github/modernize/

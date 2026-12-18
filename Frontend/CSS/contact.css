@@ -1,0 +1,126 @@
+#Contact-Header {
+    position: relative;
+    width: 100%;
+    height: 340px;
+    background: url('../img/Interface/Header-img-2.jpg') no-repeat center/cover;
+    display: flex;
+    flex-direction: column;
+}
+
+#Contact-Header::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.6);
+    z-index: 1;
+}
+
+.contact-hero-text {
+    position: relative;
+    z-index: 2;
+    margin: auto;
+    text-align: center;
+}
+
+.contact-hero-text h1 {
+    font-family: 'Gayathri';
+    font-weight: 700;
+    font-size: 45px;
+    letter-spacing: 2px;
+    color: #FFFFFF;
+    text-transform: uppercase;
+    margin-top: 50px;
+}
+
+.contact-main {
+    max-width: 1440px;
+    margin: 80px auto;
+    padding: 0 78px;
+}
+
+.contact-grid {
+    display: flex;
+    align-items: stretch;
+    gap: 40px;
+}
+
+/* Equal 50/50 Columns */
+.form-side, .map-side {
+    flex: 1; 
+}
+
+.section-title {
+    font-family: 'Gayathri';
+    font-weight: 700;
+    font-size: 50px;
+    line-height: 44px;
+    color: #534C42;
+    margin-bottom: 40px;
+}
+
+.input-group label {
+    display: block;
+    font-family: 'Gayathri';
+    font-weight: 700;
+    font-size: 27px;
+    color: #534C42;
+    margin-top: 10px;
+}
+
+.input-group input, 
+.input-group textarea {
+    width: 100%;
+    background: rgba(157, 141, 127, 0.48);
+    border-radius: 13px;
+    border: none;
+    padding: 15px;
+    font-family: 'Gayathri';
+    font-size: 22px;
+}
+
+.input-group input { height: 62px; }
+.input-group textarea { height: 223px; resize: none; } /* [cite: 29] */
+
+/* Map Styling */
+.map-wrapper {
+    width: 100%;
+    height: 100%;
+    min-height: 597px;
+    border-radius: 13px;
+    overflow: hidden;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+}
+
+.map-wrapper iframe {
+    width: 100%;
+    height: 100%;
+    border: none;
+}
+
+/* Container for the button alignment */
+.form-footer {
+    display: flex;
+    justify-content: flex-end;
+    margin-top: 10px;
+}
+
+.submit-btn {
+    width: 150px;
+    height: 50px;
+    background: #534C42;
+    border-radius: 13px;
+    border: none;
+    
+    color: #FFFFFF;
+    font-family: 'Gayathri';
+    font-weight: 500;
+    font-size: 25px;
+    cursor: pointer;
+    padding-top: 10px;
+}
+
+.submit-btn:hover {
+    background: #3e3831;
+    transform: translateY(-2px);
+}
+

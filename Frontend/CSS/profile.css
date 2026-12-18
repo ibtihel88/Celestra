@@ -1,0 +1,85 @@
+.profile-container {
+    margin-bottom: 150px;
+}
+
+.user-greeting {
+    margin-bottom: 40px;
+}
+
+.hello-text {
+    font-family: 'Gayathri';
+    font-weight: 700;
+    font-size: 50px; /* From PDF */
+    color: #534C42;
+    line-height: 44px;
+    margin-bottom: 5px;
+}
+
+.user-email {
+    font-family: 'Gayathri';
+    font-weight: 700;
+    font-size: 25px;
+    color: #534C42;
+}
+
+.account-actions .action-group {
+    margin-bottom: 30px;
+}
+
+.action-group label {
+    display: block;
+    font-family: 'Gayathri';
+    font-weight: 700;
+    font-size: 27px;
+    color: #534C42;
+    margin-bottom: 10px;
+}
+
+.profile-rect-link {
+    display: flex;
+    align-items: center;
+    width: 548px;
+    height: 62px;
+    background: rgba(157, 141, 127, 0.48);
+    border-radius: 13px;
+    padding: 0 20px;
+    text-decoration: none;
+    transition: background 0.3s ease;
+}
+
+.profile-rect-link:hover {
+    background: rgba(157, 141, 127, 0.7);
+}
+
+.profile-rect-link span {
+    font-family: 'Gayathri';
+    font-weight: 700;
+    font-size: 26px;
+    color: #FFFFFF;
+    margin-left: 15px;
+}
+
+.action-icon {
+    width: 30px;
+    height: 30px;
+    filter: brightness(0) invert(1);
+}
+
+.logout-section {
+    margin-top: 50px;
+    text-align: center;
+    width: 548px;
+}
+
+.logout-link {
+    font-family: 'Gayathri';
+    font-weight: 700;
+    font-size: 26px;
+    color: rgba(83, 76, 66, 0.53);
+    text-decoration: none;
+}
+
+.logout-link:hover {
+    color: #534C42;
+    text-decoration: underline;
+}

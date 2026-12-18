@@ -1,0 +1,186 @@
+/* Login Hero Header */
+#Login-Header {
+    position: relative;
+    width: 100%;
+    height: 374px;
+    background: url('../img/Interface/Header-img-2.jpg') no-repeat center/cover;
+    display: flex;
+    flex-direction: column;
+}
+
+#Login-Header::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.6);
+    z-index: 1;
+}
+
+.login-hero-text {
+    position: relative;
+    z-index: 2;
+    margin: auto;
+    text-align: center;
+}
+
+.login-hero-text h1 {
+    font-family: 'Gayathri';
+    font-weight: 700;
+    font-size: 60px;
+    letter-spacing: 2px;
+    color: #FFFFFF;
+    text-transform: uppercase;
+    margin-top: 50px;
+}
+
+/* Main Layout */
+.login-container {
+    max-width: 1440px;
+    margin: 80px auto;
+    padding: 0 100px;
+}
+
+.login-content {
+    display: flex;
+    gap: 80px;
+    align-items: center;
+    justify-content: center;
+}
+
+.login-image-wrapper {
+    flex: 1;
+    display: flex;
+    justify-content: flex-end;
+}
+
+.login-main-image {
+    width: 595px;
+    height: 617px;
+    object-fit: cover;
+    border-radius: 10px;
+}
+
+.login-form-section {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    max-width: 548px;
+}
+
+.login-form-title {
+    font-family: 'Gayathri';
+    font-weight: 700;
+    font-size: 50px;
+    color: #534C42;
+    margin-bottom: 40px;
+    text-align: center;
+}
+
+/* Form Styling */
+.login-form .input-group {
+    margin-bottom: 25px;
+}
+
+.login-form label {
+    display: block;
+    font-family: 'Gayathri';
+    font-weight: 700;
+    font-size: 27px;
+    color: #534C42;
+    margin-bottom: 8px;
+}
+
+.login-form input {
+    width: 100%;
+    height: 55px;
+    background: rgba(157, 141, 127, 0.48);
+    border: none;
+    border-radius: 13px;
+    padding: 0 20px;
+    font-family: 'Gayathri';
+    font-size: 22px;
+    color: #333;
+}
+
+.login-form input::placeholder {
+    color: rgba(0, 0, 0, 0.43);
+}
+
+.forgot-link {
+    text-align: right;
+    margin-top: 10px;
+}
+
+.forgot-link a, .create-account-link a {
+    font-family: 'Gayathri';
+    font-weight: 700;
+    font-size: 23px;
+    color: #534C42;
+    text-decoration: underline;
+}
+
+.login-submit-btn {
+    width: 249px;
+    height: 57px;
+    background: #9D8D7F;
+    border-radius: 10px;
+    border: none;
+    color: #FFFFFF;
+    font-family: 'Gayathri';
+    font-weight: 700;
+    font-size: 30px;
+    cursor: pointer;
+    margin: 40px auto 20px auto;
+    display: block;
+    transition: background 0.3s ease;
+}
+
+.login-submit-btn:hover {
+    background: #534C42;
+}
+
+.create-account-link {
+    text-align: center;
+}
+
+/* Validation Styles */
+.input-group {
+    position: relative;
+}
+
+.input-group.error input {
+    border: 2px solid #ff4d4d !important;
+    background: rgba(255, 77, 77, 0.05);
+}
+
+.validation-message {
+    color: #ff4d4d;
+    font-size: 14px;
+    font-family: 'Gayathri';
+    margin-top: 5px;
+    height: 18px;
+    display: block;
+}
+
+.login-submit-btn:disabled {
+    background: #ccc;
+    cursor: not-allowed;
+    opacity: 0.7;
+}
+
+.login-submit-btn:disabled:hover {
+    background: #ccc;
+}
+
+@media (max-width: 1100px) {
+    .login-content {
+        flex-direction: column;
+        text-align: center;
+    }
+    .login-image-wrapper {
+        display: none; /* Hide image on smaller tablets for focus */
+    }
+    .login-form-section {
+        width: 100%;
+    }
+}
